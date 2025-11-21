@@ -1,0 +1,59 @@
+spring:
+#  rabbitmq:
+#    host: "localhost"
+#    port: 5672
+#    username: "guest"
+#    password: "guest"
+  profiles:
+    active: "default"
+
+  config:
+    import: optional:configserver:${CONFIG_SERVICE_URL:http://localhost:9999}
+
+  application:
+    name: brandline-microservice
+
+  datasource:
+    url: 'jdbc:h2:mem:brandlinedb'
+    #url: jdbc:mysql://mysqldb:3306/test?useSSL=false&serverTimezone=UTC
+    #username: root
+    #password: root
+
+  h2:
+    console:
+      enabled: true
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
+  cloud:
+    config:
+      enabled: true
+    discovery:
+      enabled: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${DISCOVERY_SERVICE_URL:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+    hostname: localhost
+
+  #instance:
+    #prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
+build:
+  version: 1.0
+
+author:
+  name: "samar cherif"
+  email: "samar.cherif10@gmail.com"

@@ -1,0 +1,29 @@
+spring:
+  rabbitmq:
+    host: "localhost"
+    port: 5672
+    username: "guest"
+    password: "guest"
+  application:
+    name: configserver
+  profiles:
+    # active: native
+    active: git
+
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/Samarcherif20/config-repo.git
+          default-label: main
+          clone-on-start: true
+        #native:
+           #search-locations: file:///C:/Users/Samar/Desktop/DSI31/At SOA/samar-spring-cloud/config-repo
+
+server:
+  port: 9999
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
